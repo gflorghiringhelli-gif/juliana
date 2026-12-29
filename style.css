@@ -629,3 +629,14 @@ body {
 .mt-5 { margin-top: 5px; } .mt-10 { margin-top: 10px; } .mt-15 { margin-top: 15px; }
 .mt-20 { margin-top: 20px; } .mt-25 { margin-top: 25px; } .mt-30 { margin-top: 30px; }
 .mb-15 { margin-bottom: 15px; } .mb-20 { margin-bottom: 20px; }
+
+.location-time-sub {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--ny-silver-bright);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.92);
+}
