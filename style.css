@@ -94,11 +94,11 @@ body {
 .bloque-contenido-general { position: relative; z-index: 2; padding: 0; isolation: isolate; }
 .bloque-full { position: relative; width: 100%; overflow: hidden; isolation: isolate; }
 .bloque-glow {
-  background-color: rgba(28, 32, 42, 0.18);
+  background-color: rgba(20, 23, 31, 0.22);
   border-top: 1px solid rgba(235, 240, 248, 0.22);
 }
 .bloque-negro {
-  background-color: rgba(18, 21, 28, 0.22);
+  background-color: rgba(13, 15, 21, 0.28);
   border-top: 1px solid rgba(198, 156, 109, 0.18);
 }
 .block-bg-video {
@@ -107,14 +107,19 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%) contrast(1.14) brightness(0.65);
+  filter: grayscale(100%) contrast(1.16) brightness(0.62);
   z-index: 0;
   pointer-events: none;
 }
 .block-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(11, 12, 16, 0.34) 0%, rgba(11, 12, 16, 0.18) 50%, rgba(11, 12, 16, 0.42) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(11, 12, 16, 0.68) 0%,
+    rgba(11, 12, 16, 0.25) 48%,
+    rgba(11, 12, 16, 0.72) 100%
+  );
   z-index: 1;
   pointer-events: none;
 }
@@ -122,6 +127,20 @@ body {
 .section-pad { position: relative; z-index: 2; padding: 58px 22px; max-width: 460px; margin: 0 auto; }
 .oculto { display: none; }
 .text-center { text-align: center; }
+
+/* RESPALDO DE ENCABEZADOS (RECEPCIÓN, ETIQUETA, HORA) */
+.bloque-full .section-pad > .ny-tag,
+.bloque-full .section-pad > .title-serif-large,
+.bloque-full .section-pad > .location-date {
+  position: relative;
+  z-index: 4;
+}
+.anim-item.visible > .ny-tag,
+.anim-item.visible > .title-serif-large,
+.anim-item.visible > .location-date {
+  opacity: 1;
+  filter: none;
+}
 
 /* PORTADA VIDEO */
 .hero-section {
@@ -198,7 +217,7 @@ body {
   color: var(--ny-bronze-light);
   text-transform: uppercase;
   font-weight: 600;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
 }
 .title-serif-large {
   font-family: var(--font-display);
@@ -207,7 +226,7 @@ body {
   color: var(--bg-white);
   text-transform: uppercase;
   font-weight: 600;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.98);
 }
 
 /* NOMBRE EN PLATA PERLA LUMINOSO + RESPALDO SÓLIDO */
@@ -344,13 +363,13 @@ body {
 
 /* UBICACIÓN CON NICHO CLARO / TRANSLÚCIDO */
 .location-arch-card {
-  background-color: rgba(235, 240, 248, 0.15);
+  background-color: rgba(20, 23, 30, 0.52);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--ny-border);
   border-radius: 140px 140px 10px 10px;
   padding: 44px 22px 28px;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.26), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 .arch-badge-top {
   width: 58px; height: 58px;
@@ -363,9 +382,9 @@ body {
   font-size: 1.2rem;
   animation: floatSlow 2.8s ease-in-out infinite;
 }
-.location-title { font-family: var(--font-display); font-size: 1.32rem; color: var(--bg-white); font-weight: 600; letter-spacing: 2px; }
-.location-place { font-family: var(--font-sans); font-size: 0.88rem; letter-spacing: 1px; color: var(--ny-silver-bright); }
-.location-date { font-family: var(--font-display); font-size: 0.96rem; letter-spacing: 2px; color: var(--ny-silver-bright); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85); }
+.location-title { font-family: var(--font-display); font-size: 1.32rem; color: var(--bg-white); font-weight: 600; letter-spacing: 2px; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9); }
+.location-place { font-family: var(--font-sans); font-size: 0.88rem; letter-spacing: 1px; color: var(--ny-silver-bright); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9); }
+.location-date { font-family: var(--font-display); font-size: 0.96rem; letter-spacing: 2px; color: var(--ny-bronze-light); text-shadow: 0 2px 14px rgba(0, 0, 0, 0.98); }
 
 /* DRESS CODE CLARO / TRANSLÚCIDO */
 .dress-code-frame {
@@ -600,6 +619,7 @@ body {
   .title-serif-large,
   .ny-tag,
   .wedding-message-text,
+  .location-date,
   .btn-block-ny,
   .btn-copy-ny {
     forced-color-adjust: none;
