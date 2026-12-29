@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mis XV Años · Juliana Belén Mareco Borgnino</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="toast" class="toast">¡Alias copiado!</div>
+
+    <!-- MÚSICA INTERACTIVA -->
+    <audio id="musicaInvitacion" preload="auto" loop>
+        <source src="img/musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="music-toggle" class="music-btn" onclick="toggleMusic()" aria-label="Música">
+        <i class="fa-solid fa-music"></i>
+    </div>
+
+    <!-- INTRO CINEMATOGRÁFICA -->
+    <div id="contenedor-principal" onclick="activarInvitacion()">
+        <video id="videoSobre" playsinline muted preload="auto">
+            <source src="img/1.mp4" type="video/mp4">
+        </video>
+        <img src="img/sobre.jpeg" alt="Sobre XV Años" id="imgSobreEstetica">
+
+        <div id="capa-boton">
+            <div class="boton-elegante-inicio" id="btn-toca-abrir">
+                <i class="fa-solid fa-envelope-open-text"></i> Tocar para abrir
+            </div>
+        </div>
+    </div>
+
+    <!-- INVITACIÓN WEB XV AÑOS -->
+    <div id="seccion-final" class="oculto">
+
+        <!-- CAPA DE LUCES BOKEH Y DESTELLOS BRONCE -->
+        <div class="bg-lights-layer" aria-hidden="true">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            <div id="sparkles-container"></div>
+        </div>
+
+        <!-- PORTADA EN VIDEO (UNA SOLA VEZ AL ENTRAR) -->
+        <header class="hero-section">
+            <video id="videoPortada" playsinline muted preload="auto">
+                <source src="img/portada.mp4" type="video/mp4">
+            </video>
+            <div class="hero-frame-border" aria-hidden="true"></div>
+            <div class="hero-overlay-gradient"></div>
+            <div class="scroll-hint">
+                <span>DESLIZÁ</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </header>
+
+        <div class="bloque-contenido-general">
+
+            <!-- BLOQUE 1: EDITORIAL + CALENDARIO + COUNTDOWN -->
+            <section class="bloque-full bloque-glow">
+                <video class="block-bg-video" muted playsinline preload="auto">
+                    <source src="img/fondo%201.mp4" type="video/mp4">
+                </video>
+                <div class="block-scrim"></div>
+
+                <div class="section-pad text-center anim-item">
+                    <h2 class="title-serif-large full-name-quince mt-10">JULIANA BELÉN<br>MARECO BORGNINO</h2>
+
+                    <svg class="ornament-svg mt-15 mb-15 anim-pulse-subtle" viewBox="0 0 240 24" fill="none" aria-hidden="true">
+                        <path d="M12 12H86M154 12H228" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.7"/>
+                        <path d="M120 3L129 12L120 21L111 12L120 3Z" stroke="#E6C392" stroke-width="1.2"/>
+                        <circle cx="96" cy="12" r="2" fill="#C69C6D"/>
+                        <circle cx="144" cy="12" r="2" fill="#C69C6D"/>
+                        <defs>
+                            <linearGradient id="goldGrad" x1="0" y1="0" x2="240" y2="0">
+                                <stop offset="0%" stop-color="#966B3E" stop-opacity="0"/>
+                                <stop offset="50%" stop-color="#E8C79B"/>
+                                <stop offset="100%" stop-color="#966B3E" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+
+                    <p class="wedding-message-text">
+                        Con gran alegría, tenemos el honor de invitarte a la celebración de los XV años de nuestra hija Juliana. Será un placer contar con tu distinguida presencia en esta noche tan especial.
+                    </p>
+
+                    <div class="calendar-luxury-card anim-card mt-25">
+                        <div class="calendar-month-header">
+                            <span>ENERO</span>
+                            <span class="cal-dot">◆</span>
+                            <span>2027</span>
+                        </div>
+                        <div class="calendar-weekdays">
+                            <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+                        </div>
+                        <div class="calendar-days" id="calendar-jan-2027"></div>
+                        <div class="calendar-footer-note">SAVE THE DATE</div>
+                    </div>
+
+                    <div class="countdown-container mt-25">
+                        <div class="time-box anim-card"><span id="dias">00</span><small>DÍAS</small></div>
+                        <div class="time-box anim-card"><span id="horas">00</span><small>HS</small></div>
+                        <div class="time-box anim-card"><span id="minutos">00</span><small>MIN</small></div>
+                        <div class="time-box anim-card"><span id="segundos">00</span><small>SEG</small></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOQUE 2: RECEPCIÓN -->
+            <section class="bloque-full bloque-negro">
+                <video class="block-bg-video" muted playsinline preload="auto">
+                    <source src="img/fondo%202.mp4" type="video/mp4">
+                </video>
+                <div class="block-scrim"></div>
+
+                <div class="section-pad text-center anim-item"></div>
+                    <h2 class="title-serif-large mt-5">RECEPCIÓN</h2>
+                    <p class="location-date mt-5">Sábado 23 de Enero de 2027 · 20:30 Hs</p>
+
+                    <div class="location-arch-card anim-card mt-25">
+                        <div class="arch-badge-top">
+                            <i class="fa-solid fa-city"></i>
+                        </div>
+                        <h3 class="location-title mt-15">Don Otto Multiespacios</h3>
+                        <div class="hairline-gold mt-15"></div>
+
+                        <a href="https://maps.app.goo.gl/huS9jZH9oA3pfeKe8" target="_blank" class="btn-block-ny btn-shimmer mt-20">
+                            <i class="fa-solid fa-map-location-dot"></i> VER UBICACIÓN EN MAPA
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOQUE 3: DRESS CODE (SOLO BLANCO Y PLATA) -->
+            <section class="bloque-full bloque-glow">
+                <video class="block-bg-video" muted playsinline preload="auto">
+                    <source src="img/fondo%203.mp4" type="video/mp4">
+                </video>
+                <div class="block-scrim"></div>
+
+                <div class="section-pad text-center anim-item">
+                    <p class="ny-tag">ETIQUETA</p>
+                    <h2 class="title-serif-large mt-5">DRESS CODE</h2>
+
+                    <div class="dress-code-frame anim-card mt-20">
+                        <p class="dress-badge">SOCIAL ELEGANTE</p>
+                        <p class="dress-rule mt-10">
+                            Colores <strong>blanco y plata</strong> reservados exclusivamente para la quinceañera.
+                        </p>
+
+                        <div class="palette-row mt-25">
+                            <div class="palette-chip">
+                                <span class="swatch swatch-white"></span>
+                                <small>Blanco</small>
+                            </div>
+                            <div class="palette-chip">
+                                <span class="swatch swatch-silver"></span>
+                                <small>Plata</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOQUE 4: SUGERENCIA DE REGALO -->
+            <section class="bloque-full bloque-negro">
+                <video class="block-bg-video" muted playsinline preload="auto">
+                    <source src="img/fondo%204.mp4" type="video/mp4">
+                </video>
+                <div class="block-scrim"></div>
+
+                <div class="section-pad text-center anim-item">
+                    <div class="regalo-box-luxury anim-card">
+                        <div class="regalo-tab-top">DETALLE CON CARIÑO</div>
+                        <div class="gift-icon-ring mt-10 anim-float-soft"><i class="fa-solid fa-gift"></i></div>
+                        <h2 class="title-serif-large mt-15">SUGERENCIA DE<br>REGALO</h2>
+                        <p class="wedding-message-text mt-15">
+                            Tu presencia es el mejor regalo. Si deseás tener un detalle conmigo, te comparto algunas ideas que me harían ilusión.
+                        </p>
+
+                        <ul class="gift-ideas-list mt-20">
+                            <li><i class="fa-solid fa-shirt"></i> Ropa · Talle P</li>
+                            <li><i class="fa-solid fa-spray-can-sparkles"></i> Perfumes dulces</li>
+                            <li><i class="fa-solid fa-shoe-prints"></i> Calzado · N.º 36 o 37</li>
+                            <li><i class="fa-solid fa-gem"></i> Joyas en tonos dorados</li>
+                            <li><i class="fa-solid fa-wand-magic-sparkles"></i> Maquillaje</li>
+                            <li><i class="fa-solid fa-book-open"></i> Libros</li>
+                        </ul>
+
+                        <div class="alias-card mt-25">
+                            <p class="alias-intro">Si preferís hacerme un regalo por transferencia, podés usar este alias.</p>
+                            <div class="alias-box-inline mt-15">
+                                <span>Alias: <strong>7109778</strong></span>
+                                <button type="button" class="btn-copy-ny" onclick="copiarAlias('7109778')">
+                                    <i class="fa-solid fa-copy"></i> COPIAR ALIAS
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOQUE 5: FAQ -->
+            <section class="bloque-full bloque-glow">
+                <video class="block-bg-video" muted playsinline preload="auto">
+                    <source src="img/fondo%205.mp4" type="video/mp4">
+                </video>
+                <div class="block-scrim"></div>
+
+                <div class="section-pad text-center anim-item">
+                    <p class="ny-tag">CONCIERGE</p>
+                    <h2 class="title-serif-large mt-5">PREGUNTAS FRECUENTES</h2>
+
+                    <div class="faq-list mt-20">
+                        <div class="faq-item anim-card">
+                            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                                <span>¿Puedo asistir con un acompañante?</span>
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>La invitación es válida únicamente para la cantidad de personas indicada en el mensaje de invitación.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item anim-card">
+                            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                                <span>¿Hasta cuándo puedo confirmar mi asistencia?</span>
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Te pedimos confirmar antes de la fecha indicada en la invitación para poder organizar todo con mucho cariño.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item anim-card">
+                            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                                <span>¿El salón cuenta con estacionamiento?</span>
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Sí, el establecimiento cuenta con estacionamiento para los invitados.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item anim-card">
+                            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                                <span>¿Qué hago si tengo alguna restricción alimentaria?</span>
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Podés comunicarlo al momento de confirmar tu asistencia.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item anim-card">
+                            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                                <span>¿Qué hago si confirmé y ya no puedo asistir?</span>
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Por favor, comunicate con nosotros lo antes posible para que podamos tenerlo en cuenta.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOQUE 6: RSVP -->
+            <section class="bloque-full bloque-negro">
+                <video class="block-bg-video" muted playsinline preload="auto">
+                    <source src="img/fondo%206.mp4" type="video/mp4">
+                </video>
+                <div class="block-scrim"></div>
+
+                <div class="section-pad text-center anim-item">
+                    <div class="rsvp-luxury-box anim-card">
+                        <p class="ny-tag">CONFIRMACIÓN</p>
+                        <h2 class="title-serif-large mt-10">RSVP</h2>
+                        <p class="wedding-message-text mt-15">
+                            Por favor, confirmá tu asistencia antes del:
+                        </p>
+                        <p class="rsvp-date-big mt-5">11 de Enero de 2027</p>
+
+                        <a href="https://wa.me/595975371908?text=¡Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20de%20Juliana%20✨" class="btn-block-ny btn-shimmer mt-25" target="_blank">
+                            <i class="fa-brands fa-whatsapp"></i> CONFIRMAR ASISTENCIA
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOQUE 7: FOOTER -->
+            <section class="bloque-full bloque-glow footer-end-section">
+                <video class="block-bg-video" muted playsinline preload="auto">
+                    <source src="img/fondo%207.mp4" type="video/mp4">
+                </video>
+                <div class="block-scrim"></div>
+
+                <div class="section-pad text-center anim-item">
+                    <h2 class="footer-esperamos mt-10">¡Te esperamos!</h2>
+                    <h2 class="names-footer-cinzel mt-15">JULIANA BELÉN<br>MARECO BORGNINO</h2>
+
+                    <div class="footer-date-line mt-25">
+                        <div class="line-side"></div>
+                        <div class="line-side"></div>
+                    </div>
+
+                    <div class="credits-badge mt-30">
+                        <p class="credits-text"><i class="fa-solid fa-gem"></i> GHISA DIGITAL · Tel: 0981 228 720</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
